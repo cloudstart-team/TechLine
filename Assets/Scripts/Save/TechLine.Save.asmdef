@@ -1,0 +1,14 @@
+{
+  "name": "TechLine.Save",
+  "rootNamespace": "TechLine.Save",
+  "references": ["TechLine.Core", "TechLine.Data"],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
