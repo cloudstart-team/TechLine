@@ -1,0 +1,14 @@
+{
+  "name": "TechLine.Data",
+  "rootNamespace": "TechLine.Data",
+  "references": ["TechLine.Core"],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
