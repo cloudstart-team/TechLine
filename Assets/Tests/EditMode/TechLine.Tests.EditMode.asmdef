@@ -1,7 +1,7 @@
 {
   "name": "TechLine.Tests.EditMode",
   "rootNamespace": "TechLine.Tests.EditMode",
-  "references": ["TechLine.Core", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+  "references": ["TechLine.Core", "TechLine.Sim", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
   "includePlatforms": ["Editor"],
   "excludePlatforms": [],
   "allowUnsafeCode": false,
