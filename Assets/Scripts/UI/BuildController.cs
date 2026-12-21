@@ -69,6 +69,8 @@ namespace TechLine.UI
             }
 
             LastPlaced = entity;
+            if (AudioFeedback.Instance != null)
+                AudioFeedback.Instance.PlayPlace();
             return true;
         }
 
@@ -91,12 +93,17 @@ namespace TechLine.UI
                 Entity entity = BuildCatalog.Create(Selected);
                 entity.Facing = BuildFacing;
                 if (Simulation.World.TryPlace(entity, Cursor))
+                {
                     LastPlaced = entity;
+                    if (AudioFeedback.Instance != null)
+                        AudioFeedback.Instance.PlayPlace();
+                }
             }
 
             if (InputProvider.SecondaryDown)
             {
-                Simulation.World.RemoveAt(Cursor);
+                if (Simulation.World.RemoveAt(Cursor) && AudioFeedback.Instance != null)
+                    AudioFeedback.Instance.PlayRemove();
                 if (LastPlaced != null && Simulation.World.GetAt(LastPlaced.Position) == null)
                     LastPlaced = null;
             }
