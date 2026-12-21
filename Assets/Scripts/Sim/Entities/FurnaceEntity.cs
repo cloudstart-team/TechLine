@@ -1,3 +1,5 @@
+using TechLine.Data;
+
 namespace TechLine.Sim
 {
     public sealed class FurnaceEntity : Entity, IHasItemContainers
@@ -13,7 +15,12 @@ namespace TechLine.Sim
 
         public ItemSlot Output { get; }
 
-        public int SmeltTicks { get; }
+        public RecipeDefinition Recipe { get; }
+
+        public int SmeltTicks
+        {
+            get { return Recipe.Ticks; }
+        }
 
         public IItemContainer InputContainer
         {
@@ -26,8 +33,21 @@ namespace TechLine.Sim
         }
 
         public FurnaceEntity(int smeltTicks = 4)
+            : this(new RecipeDefinition
+            {
+                Id = "smelt_iron",
+                InputItemId = InputItemId,
+                InputCount = OrePerPlate,
+                OutputItemId = OutputItemId,
+                OutputCount = 1,
+                Ticks = smeltTicks
+            })
         {
-            SmeltTicks = smeltTicks;
+        }
+
+        public FurnaceEntity(RecipeDefinition recipe)
+        {
+            Recipe = recipe;
             Input = new ItemSlot(8);
             Output = new ItemSlot(8);
         }
@@ -40,18 +60,18 @@ namespace TechLine.Sim
                 if (_progress < SmeltTicks)
                     return;
 
-                if (Output.CanAccept(OutputItemId, 1))
+                if (Output.CanAccept(Recipe.OutputItemId, Recipe.OutputCount))
                 {
-                    Output.Insert(OutputItemId, 1);
+                    Output.Insert(Recipe.OutputItemId, Recipe.OutputCount);
                     _smelting = false;
                     _progress = 0;
                 }
                 return;
             }
 
-            if (Input.Count >= OrePerPlate)
+            if (Input.Count >= Recipe.InputCount)
             {
-                Input.Extract(InputItemId, OrePerPlate);
+                Input.Extract(Recipe.InputItemId, Recipe.InputCount);
                 _smelting = true;
                 _progress = 0;
             }

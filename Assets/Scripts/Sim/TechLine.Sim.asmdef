@@ -1,7 +1,7 @@
 {
   "name": "TechLine.Sim",
   "rootNamespace": "TechLine.Sim",
-  "references": ["TechLine.Core"],
+  "references": ["TechLine.Core", "TechLine.Data"],
   "includePlatforms": [],
   "excludePlatforms": [],
   "allowUnsafeCode": false,

@@ -1,3 +1,4 @@
+using TechLine.Data;
 using TechLine.Sim;
 using UnityEngine;
 
@@ -6,6 +7,12 @@ namespace TechLine.UI
     public sealed class SimulationBootstrap : MonoBehaviour
     {
         public static Simulation Current { get; private set; }
+
+        public static ContentDatabase Content { get; private set; }
+
+        public static ResearchSystem Research { get; private set; }
+
+        public static Inventory PlayerInventory { get; private set; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Bootstrap()
@@ -21,6 +28,9 @@ namespace TechLine.UI
         private void Awake()
         {
             Current = new Simulation(60);
+            Content = Resources.Load<ContentDatabase>("ContentDatabase");
+            Research = new ResearchSystem(Content);
+            PlayerInventory = new Inventory(100);
 
             IInputProvider input = new UnityInputProvider();
             Camera camera = Camera.main;

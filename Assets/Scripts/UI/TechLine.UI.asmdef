@@ -1,7 +1,7 @@
 {
   "name": "TechLine.UI",
   "rootNamespace": "TechLine.UI",
-  "references": ["TechLine.Core", "TechLine.Data", "TechLine.Sim", "UnityEngine.UI", "Unity.InputSystem"],
+  "references": ["TechLine.Core", "TechLine.Data", "TechLine.Sim", "TechLine.Save", "UnityEngine.UI", "Unity.InputSystem"],
   "includePlatforms": [],
   "excludePlatforms": [],
   "allowUnsafeCode": false,

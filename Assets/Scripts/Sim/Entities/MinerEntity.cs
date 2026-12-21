@@ -8,7 +8,7 @@ namespace TechLine.Sim
 
         public int IntervalTicks { get; }
 
-        public int ProducedCount { get; private set; }
+        public int ProducedCount { get; set; }
 
         public ItemSlot Output { get; }
 
