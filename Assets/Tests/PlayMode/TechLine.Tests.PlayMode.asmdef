@@ -1,7 +1,7 @@
 {
   "name": "TechLine.Tests.PlayMode",
   "rootNamespace": "TechLine.Tests.PlayMode",
-  "references": ["TechLine.Core", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+  "references": ["TechLine.Core", "TechLine.Sim", "TechLine.UI", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
   "includePlatforms": [],
   "excludePlatforms": [],
   "allowUnsafeCode": false,
