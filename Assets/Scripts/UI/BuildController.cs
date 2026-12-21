@@ -1,4 +1,5 @@
 using System;
+using TechLine.Data;
 using TechLine.Sim;
 using UnityEngine;
 
@@ -35,6 +36,40 @@ namespace TechLine.UI
         public void Select(BuildType type)
         {
             Selected = type;
+        }
+
+        public string LastError { get; private set; }
+
+        public bool TryPlaceConfigured(BuildingDefinition definition)
+        {
+            LastError = string.Empty;
+            if (Simulation == null || definition == null)
+            {
+                LastError = "无内容配置";
+                return false;
+            }
+            if (SimulationBootstrap.Research != null && !SimulationBootstrap.Research.IsUnlocked(definition.Id))
+            {
+                LastError = "建筑未解锁";
+                return false;
+            }
+
+            Entity entity = ContentEntityFactory.Create(SimulationBootstrap.Content, definition);
+            if (entity == null)
+            {
+                LastError = "未知建筑类型";
+                return false;
+            }
+
+            entity.Facing = BuildFacing;
+            if (!Simulation.World.TryPlace(entity, Cursor))
+            {
+                LastError = "位置已占用";
+                return false;
+            }
+
+            LastPlaced = entity;
+            return true;
         }
 
         public void Tick()

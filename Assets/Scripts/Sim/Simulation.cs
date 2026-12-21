@@ -17,7 +17,7 @@ namespace TechLine.Sim
             get { return 1.0 / TickRate; }
         }
 
-        public long TotalTicks { get; private set; }
+        public long TotalTicks { get; set; }
 
         public Simulation(int tickRate = 60)
         {

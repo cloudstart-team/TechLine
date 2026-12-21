@@ -32,6 +32,11 @@ namespace TechLine.Sim
             get { return _items.Count; }
         }
 
+        public IReadOnlyCollection<string> ItemIds
+        {
+            get { return _items.Keys; }
+        }
+
         public int GetCount(string itemId)
         {
             return _items.TryGetValue(itemId, out int count) ? count : 0;

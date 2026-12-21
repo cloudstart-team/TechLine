@@ -1,0 +1,103 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f01ee674847887469e33960a5999c48, type: 3}
+  m_Name: ContentDatabase
+  m_EditorClassIdentifier: TechLine.Data:TechLine.Data:ContentDatabase
+  Items:
+  - Id: iron_ore
+    DisplayName: "\u94C1\u77FF"
+    Color: {r: 0.75, g: 0.78, b: 0.82, a: 1}
+  - Id: iron_plate
+    DisplayName: "\u94C1\u677F"
+    Color: {r: 0.72, g: 0.8, b: 0.9, a: 1}
+  - Id: copper_ore
+    DisplayName: "\u94DC\u77FF"
+    Color: {r: 0.85, g: 0.55, b: 0.35, a: 1}
+  - Id: copper_plate
+    DisplayName: "\u94DC\u677F"
+    Color: {r: 0.92, g: 0.65, b: 0.4, a: 1}
+  Recipes:
+  - Id: smelt_iron
+    InputItemId: iron_ore
+    InputCount: 2
+    OutputItemId: iron_plate
+    OutputCount: 1
+    Ticks: 4
+  - Id: smelt_copper
+    InputItemId: copper_ore
+    InputCount: 2
+    OutputItemId: copper_plate
+    OutputCount: 1
+    Ticks: 6
+  Buildings:
+  - Id: miner_iron
+    DisplayName: "\u91C7\u77FF\u673A\uFF08\u94C1\uFF09"
+    Kind: miner
+    OutputItemId: iron_ore
+    IntervalTicks: 2
+    Capacity: 8
+    RecipeId: 
+    RequiredTechnologyId: 
+  - Id: belt
+    DisplayName: "\u4F20\u9001\u5E26"
+    Kind: belt
+    OutputItemId: 
+    IntervalTicks: 2
+    Capacity: 1
+    RecipeId: 
+    RequiredTechnologyId: 
+  - Id: furnace_iron
+    DisplayName: "\u7194\u7089\uFF08\u94C1\uFF09"
+    Kind: furnace
+    OutputItemId: 
+    IntervalTicks: 2
+    Capacity: 8
+    RecipeId: smelt_iron
+    RequiredTechnologyId: 
+  - Id: furnace_copper
+    DisplayName: "\u7194\u7089\uFF08\u94DC\uFF09"
+    Kind: furnace
+    OutputItemId: 
+    IntervalTicks: 2
+    Capacity: 8
+    RecipeId: smelt_copper
+    RequiredTechnologyId: unlock_copper
+  - Id: inserter
+    DisplayName: "\u673A\u68B0\u81C2"
+    Kind: inserter
+    OutputItemId: 
+    IntervalTicks: 2
+    Capacity: 8
+    RecipeId: 
+    RequiredTechnologyId: 
+  - Id: storage
+    DisplayName: "\u4ED3\u50A8"
+    Kind: storage
+    OutputItemId: 
+    IntervalTicks: 2
+    Capacity: 200
+    RecipeId: 
+    RequiredTechnologyId: 
+  - Id: miner_copper
+    DisplayName: "\u91C7\u77FF\u673A\uFF08\u94DC\uFF09"
+    Kind: miner
+    OutputItemId: copper_ore
+    IntervalTicks: 3
+    Capacity: 8
+    RecipeId: 
+    RequiredTechnologyId: unlock_copper
+  Technologies:
+  - Id: unlock_copper
+    DisplayName: "\u94DC\u51B6\u70BC"
+    RequiredItemId: iron_plate
+    RequiredCount: 4
+    UnlocksBuildingId: miner_copper

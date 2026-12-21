@@ -1,3 +1,5 @@
+using TechLine.Data;
+using TechLine.Save;
 using TechLine.Sim;
 using UnityEngine;
 
@@ -35,6 +37,10 @@ namespace TechLine.UI
             DrawHelp();
             DrawSelection(simulation);
             DrawHotbar();
+            DrawConfiguredBuildings();
+            DrawTechPanel();
+            DrawSavePanel();
+            DrawMiniMap(simulation);
         }
 
         private void DrawEntities(Simulation simulation)
@@ -180,6 +186,93 @@ namespace TechLine.UI
                 case Direction.South: return "↓";
                 default: return "←";
             }
+        }
+
+        private void DrawConfiguredBuildings()
+        {
+            ContentDatabase content = SimulationBootstrap.Content;
+            BuildController build = BuildController.Instance;
+            ResearchSystem research = SimulationBootstrap.Research;
+            if (content == null || content.Buildings == null || build == null || research == null)
+                return;
+
+            Rect panel = new Rect(362f, 12f, 300f, 40f + content.Buildings.Count * 26f);
+            GUI.Box(panel, "配置建筑（点击放置于光标）");
+            for (int i = 0; i < content.Buildings.Count; i++)
+            {
+                BuildingDefinition definition = content.Buildings[i];
+                if (definition == null)
+                    continue;
+                bool unlocked = research.IsUnlocked(definition.Id);
+                Rect rect = new Rect(372f, 38f + i * 26f, 280f, 22f);
+                string label = unlocked ? definition.DisplayName : definition.DisplayName + "（未解锁）";
+                if (unlocked && GUI.Button(rect, label))
+                    build.TryPlaceConfigured(definition);
+                else if (!unlocked)
+                    GUI.Label(rect, label);
+            }
+            if (!string.IsNullOrEmpty(build.LastError))
+                GUI.Label(new Rect(372f, panel.y + panel.height - 22f, 280f, 20f), build.LastError);
+        }
+
+        private void DrawTechPanel()
+        {
+            ContentDatabase content = SimulationBootstrap.Content;
+            ResearchSystem research = SimulationBootstrap.Research;
+            Inventory player = SimulationBootstrap.PlayerInventory;
+            if (content == null || research == null || player == null || content.Technologies == null)
+                return;
+
+            GUI.Box(new Rect(12f, 124f, 340f, 40f + content.Technologies.Count * 34f), "科技树");
+            for (int i = 0; i < content.Technologies.Count; i++)
+            {
+                TechnologyDefinition tech = content.Technologies[i];
+                if (tech == null)
+                    continue;
+                bool unlocked = research.IsUnlockedTechnology(tech.Id);
+                string label = unlocked ? tech.DisplayName + "（已解锁）" : tech.DisplayName + " · " + tech.RequiredCount + " " + ItemName(tech.RequiredItemId);
+                Rect rect = new Rect(22f, 150f + i * 34f, 320f, 28f);
+                if (!unlocked && GUI.Button(rect, label))
+                    research.TryResearch(tech.Id, player);
+                if (unlocked)
+                    GUI.Label(rect, label);
+            }
+        }
+
+        private void DrawSavePanel()
+        {
+            Rect rect = new Rect(Screen.width - 272f, Screen.height - 62f, 260f, 50f);
+            GUI.Box(rect, "存档");
+            if (GUI.Button(new Rect(Screen.width - 262f, Screen.height - 42f, 120f, 26f), "保存"))
+                SaveManager.Save();
+            if (GUI.Button(new Rect(Screen.width - 134f, Screen.height - 42f, 120f, 26f), "读取"))
+                SaveManager.Load();
+        }
+
+        private void DrawMiniMap(Simulation simulation)
+        {
+            Rect panel = new Rect(Screen.width - 272f, 148f, 260f, 180f);
+            GUI.Box(panel, "小地图 / 统计");
+            float scale = 12f;
+            Vector2 center = new Vector2(panel.x + panel.width * 0.5f, panel.y + panel.height * 0.5f);
+            for (int i = 0; i < simulation.World.Entities.Count; i++)
+            {
+                Entity entity = simulation.World.Entities[i];
+                Rect cell = new Rect(center.x + entity.Position.X * scale - 4f, center.y - entity.Position.Y * scale - 4f, 8f, 8f);
+                Color previous = GUI.color;
+                GUI.color = ColorFor(entity);
+                GUI.Box(cell, string.Empty);
+                GUI.color = previous;
+            }
+            GUI.Label(new Rect(panel.x + 10f, panel.y + panel.height - 26f, 240f, 22f),
+                "Tick " + simulation.TotalTicks + " · 建筑 " + simulation.World.EntityCount);
+        }
+
+        private static string ItemName(string itemId)
+        {
+            ContentDatabase content = SimulationBootstrap.Content;
+            ItemDefinition item = content != null ? content.FindItem(itemId) : null;
+            return item != null ? item.DisplayName : itemId;
         }
     }
 }
