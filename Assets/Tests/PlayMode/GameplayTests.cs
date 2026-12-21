@@ -126,5 +126,11 @@ namespace TechLine.Tests.PlayMode
             controller.Tick(0.016f);
             Assert.That(controller.OrthographicSize, Is.EqualTo(4f));
         }
+
+        [Test]
+        public void AudioFeedback_BootstrapsAutomatically()
+        {
+            Assert.That(AudioFeedback.Instance, Is.Not.Null);
+        }
     }
 }

@@ -14,6 +14,8 @@ namespace TechLine.UI
 
         public static Inventory PlayerInventory { get; private set; }
 
+        public static TutorialSystem Tutorial { get; private set; }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Bootstrap()
         {
@@ -31,6 +33,7 @@ namespace TechLine.UI
             Content = Resources.Load<ContentDatabase>("ContentDatabase");
             Research = new ResearchSystem(Content);
             PlayerInventory = new Inventory(100);
+            Tutorial = new TutorialSystem();
 
             IInputProvider input = new UnityInputProvider();
             Camera camera = Camera.main;
@@ -49,6 +52,7 @@ namespace TechLine.UI
         private void Update()
         {
             Current.Update(Time.deltaTime);
+            Tutorial.Update(Current.World);
         }
     }
 }

@@ -35,6 +35,7 @@ namespace TechLine.UI
             DrawEntities(simulation);
             DrawCursor();
             DrawHelp();
+            DrawTutorial();
             DrawSelection(simulation);
             DrawHotbar();
             DrawConfiguredBuildings();
@@ -80,7 +81,7 @@ namespace TechLine.UI
         private void DrawHelp()
         {
             GUI.Box(new Rect(12f, 12f, 340f, 104f),
-                "TechLine · 垂直切片\n" +
+                "TechLine v" + Application.version + " · 垂直切片\n" +
                 "WASD / 方向键 平移 · 滚轮 缩放\n" +
                 "1-5 选择建筑 · R 旋转\n" +
                 "左键 放置 · 右键 拆除");
@@ -188,6 +189,14 @@ namespace TechLine.UI
             }
         }
 
+        private void DrawTutorial()
+        {
+            TutorialSystem tutorial = SimulationBootstrap.Tutorial;
+            if (tutorial == null)
+                return;
+            GUI.Box(new Rect(12f, 368f, 340f, 56f), "引导\n" + tutorial.CurrentHint);
+        }
+
         private void DrawConfiguredBuildings()
         {
             ContentDatabase content = SimulationBootstrap.Content;
@@ -233,7 +242,11 @@ namespace TechLine.UI
                 string label = unlocked ? tech.DisplayName + "（已解锁）" : tech.DisplayName + " · " + tech.RequiredCount + " " + ItemName(tech.RequiredItemId);
                 Rect rect = new Rect(22f, 150f + i * 34f, 320f, 28f);
                 if (!unlocked && GUI.Button(rect, label))
-                    research.TryResearch(tech.Id, player);
+                {
+                    bool researched = research.TryResearch(tech.Id, player);
+                    if (researched && AudioFeedback.Instance != null)
+                        AudioFeedback.Instance.PlayResearch();
+                }
                 if (unlocked)
                     GUI.Label(rect, label);
             }

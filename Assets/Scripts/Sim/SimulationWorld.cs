@@ -11,6 +11,8 @@ namespace TechLine.Sim
 
         public int TickCount { get; private set; }
 
+        public int MaxEntities { get; set; } = 5000;
+
         public int EntityCount
         {
             get { return _entities.Count; }
@@ -23,7 +25,7 @@ namespace TechLine.Sim
 
         public bool TryPlace(Entity entity, GridPosition position)
         {
-            if (entity == null || _cells.ContainsKey(position))
+            if (entity == null || _cells.ContainsKey(position) || _entities.Count >= MaxEntities)
                 return false;
 
             entity.Position = position;
